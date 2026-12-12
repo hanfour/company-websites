@@ -26,12 +26,11 @@ interface Handbook {
 }
 
 export default function AdminHandbooksPage() {
-  const { data: session, status } = useSession();
+  const { status } = useSession();
   const router = useRouter();
   const [handbooks, setHandbooks] = useState<Handbook[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [deleteId, setDeleteId] = useState<string | null>(null);
 
   useEffect(() => {
     if (status === 'unauthenticated') {
@@ -74,7 +73,7 @@ export default function AdminHandbooksPage() {
       }
 
       fetchHandbooks();
-    } catch (err) {
+    } catch {
       alert('刪除失敗');
     }
   };

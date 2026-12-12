@@ -14,7 +14,7 @@ import {
   Bold, Italic, Underline as UnderlineIcon, Strikethrough, AlignLeft, 
   AlignCenter, AlignRight, AlignJustify, Link as LinkIcon, 
   Image as ImageIcon, List, ListOrdered, RemoveFormatting, 
-  Heading1, Heading2, Paperclip, Type, Palette, Undo, Redo
+  Paperclip, Type, Palette, Undo, Redo
 } from 'lucide-react';
 
 type TiptapEditorProps = {
@@ -184,7 +184,6 @@ export default function TiptapEditor({ value = '', onChange, placeholder }: Tipt
       formData.append('file', file);
       
       // 生成隨機文件名，保留原始檔名
-      const fileExt = file.name.split('.').pop();
       const safeFileName = file.name.replace(/[^a-zA-Z0-9.-]/g, '_'); // 安全化檔名
       const randomName = `attachment_${Date.now()}_${safeFileName}`;
       

@@ -12,7 +12,7 @@ import AdminLayout from '@/components/admin/AdminLayout';
 import { Project } from '@/types/global';
 
 function ProjectsContent({ categoryParam }: { categoryParam: string | null }) {
-  const { data: session, status } = useSession();
+  const { status } = useSession();
   const router = useRouter();
 
   const [projects, setProjects] = useState<Project[]>([]);

@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getStorage } from '@/lib/storage';
-import { getServerSession } from 'next-auth/next';
-import { authOptions } from '@/lib/auth';
 import { requireAdmin } from '@/lib/auth-helper';
 
 const storage = getStorage();

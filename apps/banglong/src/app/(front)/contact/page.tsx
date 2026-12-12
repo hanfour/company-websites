@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -29,7 +29,6 @@ export default function ContactPage() {
   const [captchaId, setCaptchaId] = useState('');
   const [captchaImage, setCaptchaImage] = useState('');
   const [captchaText, setCaptchaText] = useState(''); // 儲存驗證碼文字
-  const canvasRef = useRef<HTMLCanvasElement>(null);
 
 const {
   register,
@@ -38,7 +37,7 @@ const {
   reset,
   watch,
 } = useForm<ContactFormData>({
-    resolver: zodResolver(contactFormSchema) as any,
+    resolver: zodResolver(contactFormSchema),
     defaultValues: {
       name: '',
       email: '',

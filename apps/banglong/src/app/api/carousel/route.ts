@@ -1,6 +1,5 @@
 import { getStorage } from '@/lib/storage';
 import { NextResponse } from 'next/server';
-import { Carousel } from '@/types/global';
 import { getServerSession } from 'next-auth/next';
 import { authOptions } from '@/lib/auth';
 

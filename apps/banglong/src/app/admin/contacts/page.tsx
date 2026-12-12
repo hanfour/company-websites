@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useSession } from 'next-auth/react';
 import AdminHelp from '@/components/admin/AdminHelp';
 import { useRouter } from 'next/navigation';
-import { format, set } from 'date-fns';
+import { format } from 'date-fns';
 import {
   Loader2, MessageSquare, CheckCircle, Clock, XCircle, Send, Search,
   Filter, Download, Calendar, RefreshCw, Mail, Phone, User, BarChart4, Archive
@@ -33,7 +33,7 @@ interface StatusStat {
 }
 
 export default function ContactsPage() {
-  const { data: session, status: sessionStatus } = useSession();
+  const { status: sessionStatus } = useSession();
   const router = useRouter();
   const [contacts, setContacts] = useState<ContactSubmission[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -313,7 +313,7 @@ export default function ContactsPage() {
   const formatDate = (dateString: string) => {
     try {
       return format(new Date(dateString), 'yyyy/MM/dd HH:mm:ss');
-    } catch (error) {
+    } catch {
       return '無效日期';
     }
   };
@@ -322,7 +322,7 @@ export default function ContactsPage() {
   const formatShortDate = (dateString: string) => {
     try {
       return format(new Date(dateString), 'yyyy/MM/dd');
-    } catch (error) {
+    } catch {
       return '無效日期';
     }
   };

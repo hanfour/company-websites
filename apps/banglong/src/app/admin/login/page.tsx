@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import { signIn, useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
-import Image from 'next/image';
 import { Loader2 } from 'lucide-react';
 
 export default function AdminLogin() {
@@ -70,7 +69,7 @@ export default function AdminLogin() {
       } else {
         router.push('/admin/dashboard');
       }
-    } catch (error) {
+    } catch {
       setError('登入失敗，請重試');
     } finally {
       setIsLoading(false);

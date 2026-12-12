@@ -119,9 +119,9 @@ export default function UsersPage() {
 
       // 3秒後清除成功消息
       setTimeout(() => setSuccess(''), 3000);
-    } catch (err: any) {
+    } catch (err) {
       console.error('創建用戶失敗:', err);
-      setError(err.message || '創建用戶時發生錯誤');
+      setError(err instanceof Error && err.message ? err.message : '創建用戶時發生錯誤');
     } finally {
       setIsSubmitting(false);
     }
@@ -168,9 +168,9 @@ export default function UsersPage() {
 
       // 3秒後清除成功消息
       setTimeout(() => setSuccess(''), 3000);
-    } catch (err: any) {
+    } catch (err) {
       console.error('更新用戶失敗:', err);
-      setError(err.message || '更新用戶時發生錯誤');
+      setError(err instanceof Error && err.message ? err.message : '更新用戶時發生錯誤');
     } finally {
       setIsSubmitting(false);
     }
@@ -205,9 +205,9 @@ export default function UsersPage() {
 
       // 3秒後清除成功消息
       setTimeout(() => setSuccess(''), 3000);
-    } catch (err: any) {
+    } catch (err) {
       console.error('刪除用戶失敗:', err);
-      setError(err.message || '刪除用戶時發生錯誤');
+      setError(err instanceof Error && err.message ? err.message : '刪除用戶時發生錯誤');
     } finally {
       setIsSubmitting(false);
     }
@@ -224,7 +224,7 @@ export default function UsersPage() {
   const formatDate = (dateString: string) => {
     try {
       return format(new Date(dateString), 'yyyy/MM/dd HH:mm');
-    } catch (error) {
+    } catch {
       return '無效日期';
     }
   };
@@ -342,7 +342,7 @@ export default function UsersPage() {
           <div className="p-8 text-center">
             <Users className="h-10 w-10 text-gray-300 mx-auto mb-2" />
             {searchTerm ? (
-              <p className="text-gray-500">沒有找到符合 "{searchTerm}" 的用戶</p>
+              <p className="text-gray-500">沒有找到符合 &quot;{searchTerm}&quot; 的用戶</p>
             ) : (
               <p className="text-gray-500">暫無用戶數據，請添加新用戶</p>
             )}

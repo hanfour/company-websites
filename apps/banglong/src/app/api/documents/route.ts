@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
     const category = searchParams.get('category') || undefined;
     const projectId = searchParams.get('projectId') || undefined;
 
-    const where: any = {
+    const where: { isActive: boolean; category?: string; projectId?: string } = {
       isActive: true
     };
 

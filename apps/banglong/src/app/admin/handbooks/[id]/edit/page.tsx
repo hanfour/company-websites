@@ -82,7 +82,7 @@ export default function EditHandbookPage() {
       const response = await fetch(`/api/handbooks/admin?handbookId=${handbookId}`);
       const data = await response.json();
 
-      const handbook = data.handbooks?.find((h: any) => h.id === handbookId);
+      const handbook = data.handbooks?.find((h: { id: string }) => h.id === handbookId);
 
       if (handbook) {
         setFormData({
@@ -133,7 +133,7 @@ export default function EditHandbookPage() {
       }
 
       setFormData((prev) => ({ ...prev, coverImageUrl: data.url }));
-    } catch (err) {
+    } catch {
       alert('圖片上傳失敗');
     } finally {
       setIsUploading(false);
@@ -267,7 +267,7 @@ export default function EditHandbookPage() {
                   : f
               )
             );
-          } catch (err) {
+          } catch {
             setNewFiles((prev) =>
               prev.map((f) =>
                 f.id === fileItem.id

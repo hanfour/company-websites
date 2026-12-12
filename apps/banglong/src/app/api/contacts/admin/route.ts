@@ -1,11 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
+import type { Prisma } from '@prisma/client';
+import type { ContactSubmission, ContactSubmissionUpdate } from '@repo/storage';
 import { getStorage } from '@/lib/storage';
 import { requireAdmin } from '@/lib/auth-helper';
 
 const storage = getStorage();
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
-import { Archive } from 'lucide-react';
 
 // 獲取所有聯絡表單提交
 export async function GET(request: NextRequest) {
@@ -26,7 +25,7 @@ export async function GET(request: NextRequest) {
 
 
     // 構建查詢條件
-    let where: any = {
+    const where: Prisma.ContactSubmissionWhereInput = {
       archived: showArchived // 根據封存狀態過濾
     };
     
@@ -63,14 +62,14 @@ export async function GET(request: NextRequest) {
 
     // 查詢資料
     const contactSubmissions = await storage.contactSubmission.findMany({
-      where,
+      where: where as Partial<ContactSubmission>,
       orderBy: { createdAt: 'desc' },
       take: limit,
       skip: offset,
     });
 
     // 獲取總數
-    const allMatching = await storage.contactSubmission.findMany({ where });
+    const allMatching = await storage.contactSubmission.findMany({ where: where as Partial<ContactSubmission> });
     const total = allMatching.length;
 
     // 獲取每個狀態的數量統計
@@ -133,7 +132,7 @@ export async function PATCH(request: NextRequest) {
     }
 
     // 更新資料
-    const updateData: any = {};
+    const updateData: ContactSubmissionUpdate & { updatedAt?: Date } = {};
     if (status) updateData.status = status;
     if (reply !== undefined) updateData.reply = reply;
     if (archived !== undefined) updateData.archived = archived;

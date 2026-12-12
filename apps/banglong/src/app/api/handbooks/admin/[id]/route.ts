@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getStorage } from '@/lib/storage';
 import { requireAdmin } from '@/lib/auth-helper';
+import type { HandbookUpdate } from '@repo/storage';
 
 const storage = getStorage();
-import { getServerSession } from 'next-auth';
 import bcrypt from 'bcrypt';
 
 // 更新手冊
@@ -18,7 +18,7 @@ export async function PUT(
     const { id } = await params;
 
     const data = await request.json();
-    const updateData: any = {};
+    const updateData: HandbookUpdate = {};
 
     // 可更新的欄位
     if (data.title !== undefined) updateData.title = data.title;

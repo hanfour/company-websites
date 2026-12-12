@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { v4 as uuidv4 } from 'uuid';
 
 // 用於存儲驗證碼的臨時存儲 (生產環境應使用 Redis 等緩存服務)
@@ -28,7 +28,7 @@ if (typeof setInterval !== 'undefined') {
   setInterval(cleanupExpiredCaptchas, 5 * 60 * 1000);
 }
 
-export async function GET(req: NextRequest) {
+export async function GET() {
   try {
     // 生成4位隨機數字驗證碼
     const code = Math.floor(1000 + Math.random() * 9000).toString();

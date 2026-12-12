@@ -5,7 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { FileUploadDropZone } from '@/components/FileUploadDropZone';
-import { Loader2, Upload, Edit, Trash2, File, FileText, Eye, X, Check } from 'lucide-react';
+import { Loader2, Edit, Trash2, File, FileText, Eye, X, Check } from 'lucide-react';
 
 interface HandbookFile {
   id: string;
@@ -93,7 +93,7 @@ export default function HandbookFilesPage() {
           successErrors.push(`創建 ${result.fileName} 的文件記錄失敗`);
           continue;
         }
-      } catch (err) {
+      } catch {
         successErrors.push(`創建 ${result.fileName} 的文件記錄失敗`);
       }
     }
@@ -119,7 +119,7 @@ export default function HandbookFilesPage() {
       }
 
       fetchFiles();
-    } catch (err) {
+    } catch {
       alert('刪除失敗');
     }
   };
@@ -149,7 +149,7 @@ export default function HandbookFilesPage() {
       setEditingFileId(null);
       setEditingTitle('');
       fetchFiles();
-    } catch (err) {
+    } catch {
       alert('更新文件名失敗');
     }
   };

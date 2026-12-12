@@ -4,7 +4,6 @@ import React, { useEffect, useState, FormEvent } from 'react';
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Loader2, X, Plus, AlertCircle } from 'lucide-react';
 import AdminLayout from '@/components/admin/AdminLayout';
 import ImageUploader from '@/components/admin/ImageUploader';
@@ -20,7 +19,7 @@ type FormData = {
 };
 
 export default function EditProjectPage({ params }: { params: Promise<{ id: string }> }) {
-  const { data: session, status } = useSession();
+  const { status } = useSession();
   const router = useRouter();
   const { id } = React.use(params);
   
@@ -37,7 +36,7 @@ export default function EditProjectPage({ params }: { params: Promise<{ id: stri
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
-  const [originalProject, setOriginalProject] = useState<Project | null>(null);
+  const [, setOriginalProject] = useState<Project | null>(null);
 
   useEffect(() => {
     if (status === 'unauthenticated') {

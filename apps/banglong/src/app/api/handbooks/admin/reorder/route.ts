@@ -3,7 +3,6 @@ import { getStorage } from '@/lib/storage';
 import { requireAdmin } from '@/lib/auth-helper';
 
 const storage = getStorage();
-import { getServerSession } from 'next-auth';
 
 // 批次更新手冊排序
 export async function POST(request: NextRequest) {

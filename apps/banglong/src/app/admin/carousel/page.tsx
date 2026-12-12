@@ -11,7 +11,7 @@ import AdminLayout from '@/components/admin/AdminLayout';
 import { Carousel } from '@/types/global';
 
 export default function CarouselManagement() {
-  const { data: session, status } = useSession();
+  const { status } = useSession();
   const router = useRouter();
   const [carouselItems, setCarouselItems] = useState<Carousel[]>([]);
   const [isLoading, setIsLoading] = useState(true);

@@ -5,14 +5,14 @@ import { useSession } from 'next-auth/react';
 import AdminHelp from '@/components/admin/AdminHelp';
 import { useRouter } from 'next/navigation';
 import {
-  Loader2, File, Plus, Pencil, Trash2, Search, Check, X,
-  ArrowUpDown, Link, FileText, Download, Filter, Upload
+  Loader2, File, Plus, Pencil, Trash2, Search, X,
+  ArrowUpDown, Link, FileText, Download, Upload
 } from 'lucide-react';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { Document, Project } from '@/types/global';
 
 export default function DocumentsPage() {
-  const { data: session, status: sessionStatus } = useSession();
+  const { status: sessionStatus } = useSession();
   const router = useRouter();
   const [documents, setDocuments] = useState<Document[]>([]);
   const [projects, setProjects] = useState<Project[]>([]);
@@ -351,7 +351,7 @@ export default function DocumentsPage() {
   };
 
   // 獲取文件大小的估算值
-  const getFileSize = (url: string) => {
+  const getFileSize = () => {
     // 假設大小，實際上需要從伺服器獲取
     return '未知大小';
   };
@@ -507,7 +507,7 @@ export default function DocumentsPage() {
               </div>
             </div>
             <div className="bg-white divide-y divide-gray-200">
-              {filteredDocuments.map((document, index) => (
+              {filteredDocuments.map((document) => (
                 <div key={document.id} className="grid grid-cols-12 gap-2 px-6 py-4 text-sm text-gray-500 hover:bg-gray-50">
                   <div className="col-span-1 flex items-center">
                     {document.order}
@@ -544,7 +544,7 @@ export default function DocumentsPage() {
                     <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">
                       {document.fileType.toUpperCase()}
                     </span>
-                    <span className="ml-2 text-xs text-gray-500">{getFileSize(document.fileUrl)}</span>
+                    <span className="ml-2 text-xs text-gray-500">{getFileSize()}</span>
                   </div>
                   <div className="col-span-2 flex items-center">
                     {document.project ? document.project.title : '未關聯專案'}

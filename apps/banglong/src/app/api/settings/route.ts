@@ -25,7 +25,7 @@ export async function GET(request: Request) {
     }
     
     // 將設定轉換為更易於使用的格式
-    const settingsMap: { [key: string]: { [key: string]: any } } = {};
+    const settingsMap: { [key: string]: { [key: string]: unknown } } = {};
     
     settings.forEach(setting => {
       if (!settingsMap[setting.type]) {
