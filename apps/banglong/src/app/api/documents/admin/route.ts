@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getStorage } from '@/lib/storage';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
 import { requireAdmin } from '@/lib/auth-helper';
+import type { DocumentUpdate } from '@repo/storage';
 
 const storage = getStorage();
 
@@ -17,7 +16,7 @@ export async function GET(request: NextRequest) {
     const category = searchParams.get('category') || undefined;
     const projectId = searchParams.get('projectId') || undefined;
 
-    const where: any = {};
+    const where: { category?: string; projectId?: string } = {};
 
     if (category) {
       where.category = category;
@@ -165,7 +164,7 @@ export async function PATCH(request: NextRequest) {
     }
 
     // 準備更新資料
-    const updateData: any = {};
+    const updateData: DocumentUpdate = {};
     if (title !== undefined) updateData.title = title;
     if (description !== undefined) updateData.description = description;
     if (fileUrl !== undefined) updateData.fileUrl = fileUrl;

@@ -10,7 +10,7 @@ import AdminLayout from '@/components/admin/AdminLayout';
 import { Project, Document } from '@/types/global';
 
 export default function ProjectDetailsPage({ params }: { params: { id: string } }) {
-  const { data: session, status } = useSession();
+  const { status } = useSession();
   const router = useRouter();
   const { id } = params;
   
@@ -18,7 +18,6 @@ export default function ProjectDetailsPage({ params }: { params: { id: string } 
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [projectDocuments, setProjectDocuments] = useState<Document[]>([]);
-  const [deleteId, setDeleteId] = useState<string | null>(null);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   useEffect(() => {

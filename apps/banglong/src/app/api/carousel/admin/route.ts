@@ -1,5 +1,3 @@
-import { getServerSession } from 'next-auth/next';
-import { authOptions } from '@/lib/auth';
 import { getStorage } from '@/lib/storage';
 import { NextResponse } from 'next/server';
 import { requireAdmin } from '@/lib/auth-helper';
@@ -16,7 +14,7 @@ export async function GET() {
     // 获取所有轮播项并按顺序排序
     const carouselItems = await storage.carousel.findMany({
       orderBy: {
-        field: 'order' as any,
+        field: 'order',
         direction: 'asc'
       }
     });

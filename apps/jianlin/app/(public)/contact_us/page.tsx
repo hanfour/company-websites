@@ -99,10 +99,10 @@ export default function ContactUs() {
       });
       // 重新生成數學問題
       generateMathQuestion();
-    } catch (error: any) {
+    } catch (error) {
       console.error('Email send error:', error);
       setSubmitStatus('error');
-      setErrorMessage(error.message || '發送失敗，請稍後再試');
+      setErrorMessage((error instanceof Error && error.message) || '發送失敗，請稍後再試');
     } finally {
       setIsSubmitting(false);
     }

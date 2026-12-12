@@ -4,6 +4,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/lib/auth';
 import bcrypt from 'bcrypt';
 import { z } from 'zod';
+import type { UserUpdate } from '@repo/storage';
 
 const storage = getStorage();
 
@@ -25,7 +26,7 @@ const updateUserSchema = z.object({
 });
 
 // 獲取所有用戶
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     // 檢查用戶是否已認證
     const session = await getServerSession(authOptions);
@@ -51,8 +52,6 @@ export async function GET(request: NextRequest) {
 // 創建新用戶
 export async function POST(request: NextRequest) {
   try {
-    const crypto = await import('crypto');
-
     // 檢查用戶是否已認證並具有管理員權限
     const session = await getServerSession(authOptions);
     if (!session || session.user.role !== 'admin') {
@@ -152,7 +151,7 @@ export async function PUT(request: NextRequest) {
     }
 
     // 準備更新數據
-    const updateData: any = {
+    const updateData: UserUpdate = {
       name,
       email,
       role,

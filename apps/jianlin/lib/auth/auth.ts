@@ -19,7 +19,7 @@ export async function hashPassword(password: string): Promise<string> {
 
 // 創建 JWT Token
 export async function createToken(payload: JWTPayload): Promise<string> {
-  const token = await new SignJWT(payload as any)
+  const token = await new SignJWT(payload)
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
     .setExpirationTime('24h')

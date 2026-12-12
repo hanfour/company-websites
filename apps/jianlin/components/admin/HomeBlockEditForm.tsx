@@ -9,7 +9,7 @@ import type { HomeContentItem, ImageItem } from '@/types';
 interface HomeBlockEditFormProps {
   blockId: string;
   initialBlock: Partial<HomeContentItem>;
-  allBlocks: any[];
+  allBlocks: HomeContentItem[];
 }
 
 export default function HomeBlockEditForm({ blockId, initialBlock, allBlocks }: HomeBlockEditFormProps) {
@@ -49,8 +49,8 @@ export default function HomeBlockEditForm({ blockId, initialBlock, allBlocks }: 
       };
 
       // 更新或新增
-      let newBlocks = [...allBlocks];
-      const index = newBlocks.findIndex((b: any) =>
+      const newBlocks: Partial<HomeContentItem>[] = [...allBlocks];
+      const index = newBlocks.findIndex((b) =>
         b.id === blockId || `block_${b.type}` === blockId
       );
 

@@ -1,5 +1,5 @@
 describe('Admin About Blocks Management - Advanced E2E Tests', () => {
-  let testBlocks: any;
+  let testBlocks: Record<string, unknown>;
 
   before(() => {
     cy.fixture('aboutBlocks').then((data) => {

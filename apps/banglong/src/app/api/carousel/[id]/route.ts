@@ -2,6 +2,7 @@ import { getServerSession } from 'next-auth/next';
 import { authOptions } from '@/lib/auth';
 import { getStorage } from '@/lib/storage';
 import { NextResponse } from 'next/server';
+import type { CarouselUpdate } from '@repo/storage';
 
 const storage = getStorage();
 
@@ -49,7 +50,7 @@ export async function PATCH(
     const data = await request.json();
 
     // 更新轮播项
-    const updateData: any = {};
+    const updateData: CarouselUpdate = {};
     if (data.title !== undefined) updateData.title = data.title;
     if (data.imageUrl !== undefined) updateData.imageUrl = data.imageUrl;
     if (data.linkUrl !== undefined) updateData.linkUrl = data.linkUrl;

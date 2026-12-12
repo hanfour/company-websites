@@ -9,7 +9,7 @@ import { Loader2, ArrowLeft, Upload, Check, X } from 'lucide-react';
 import AdminLayout from '@/components/admin/AdminLayout';
 
 export default function NewCarousel() {
-  const { data: session, status } = useSession();
+  const { status } = useSession();
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
   
@@ -23,7 +23,6 @@ export default function NewCarousel() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [uploadingStatus, setUploadingStatus] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
 
   // 图片上传预览
   const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -76,7 +75,6 @@ export default function NewCarousel() {
       
       // 創建本地URL預覽（作為備用方案）
       let imageUrl = '';
-      const localImageUrl = imagePreview || '';
       
       try {
         // 嘗試使用Vercel Blob上傳

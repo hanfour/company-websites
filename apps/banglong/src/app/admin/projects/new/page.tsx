@@ -5,7 +5,6 @@ import { useSession } from 'next-auth/react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState, FormEvent } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Loader2, X, Plus, AlertCircle } from 'lucide-react';
 import AdminLayout from '@/components/admin/AdminLayout';
 import ImageUploader from '@/components/admin/ImageUploader';
@@ -21,7 +20,7 @@ type FormData = {
 };
 
 function NewProjectContent({ categoryParam }: { categoryParam: 'new' | 'classic' | 'future' | null }) {
-  const { data: session, status } = useSession();
+  const { status } = useSession();
   const router = useRouter();
 
   const [formData, setFormData] = useState<FormData>({

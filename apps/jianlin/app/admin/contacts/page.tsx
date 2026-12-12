@@ -79,15 +79,15 @@ export default function AdminContacts() {
         {/* Filter Tabs */}
         <div className="mb-6 border-b border-gray-200">
           <nav className="-mb-px flex space-x-8">
-            {[
+            {([
               { key: 'all', label: '全部' },
               { key: 'pending', label: '待處理' },
               { key: 'replied', label: '已回覆' },
               { key: 'archived', label: '已完成' },
-            ].map(tab => (
+            ] as const).map(tab => (
               <button
                 key={tab.key}
-                onClick={() => setFilter(tab.key as any)}
+                onClick={() => setFilter(tab.key)}
                 className={`
                   py-4 px-1 border-b-2 font-medium text-sm
                   ${filter === tab.key

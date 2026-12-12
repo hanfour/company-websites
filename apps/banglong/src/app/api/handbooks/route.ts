@@ -1,10 +1,10 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { getStorage } from '@/lib/storage';
 
 const storage = getStorage();
 
 // 獲取所有啟用的手冊列表 (前台,不含密碼)
-export async function GET(request: NextRequest) {
+export async function GET() {
   try {
     const handbooks = await storage.handbook.findMany({
       where: { isActive: true },

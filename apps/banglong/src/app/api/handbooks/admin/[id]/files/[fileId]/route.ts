@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getStorage } from '@/lib/storage';
 import { requireAdmin } from '@/lib/auth-helper';
+import type { HandbookFileUpdate } from '@repo/storage';
 
 const storage = getStorage();
-import { getServerSession } from 'next-auth';
 
 // 更新文件資訊
 export async function PUT(
@@ -17,7 +17,7 @@ export async function PUT(
     const { fileId } = await params;
 
     const data = await request.json();
-    const updateData: any = {};
+    const updateData: HandbookFileUpdate = {};
 
     if (data.title !== undefined) updateData.title = data.title;
     if (data.order !== undefined) updateData.order = data.order;

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { useSession } from 'next-auth/react';
-import AdminHelp from '@/components/admin/AdminHelp';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { 
@@ -93,7 +92,7 @@ export default function Dashboard() {
       
       // 計算新的聯絡表單數量
       const contactStats = contactsRes.statusStats || [];
-      const newContactCount = contactStats.find((stat: any) => stat.status === 'new')?.count || 0;
+      const newContactCount = contactStats.find((stat: { status: string }) => stat.status === 'new')?.count || 0;
       
       // 計算交屋手冊數量
       let documentCount = 0;

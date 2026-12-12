@@ -14,9 +14,9 @@ export default async function EditHomeBlockPage({ params }: { params: Promise<{ 
   const blockId = resolvedParams.id;
 
   const company = await getCompanyData();
-  const homeBlocks = (company?.home || []) as any[];
+  const homeBlocks: HomeContentItem[] = company?.home || [];
 
-  const foundBlock = homeBlocks.find((b: any) =>
+  const foundBlock = homeBlocks.find((b) =>
     b.id === blockId || `block_${b.type}` === blockId
   );
 

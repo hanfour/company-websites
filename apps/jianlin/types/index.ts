@@ -180,7 +180,7 @@ export interface ContactMessage {
 }
 
 // API Response
-export interface ApiResponse<T = any> {
+export interface ApiResponse<T = unknown> {
   message: 'SUCCESS' | 'ERROR';
   data?: T;
   error?: {
@@ -195,5 +195,5 @@ export interface JWTPayload {
   type: number; // 1: admin, 4: public
   iat?: number;
   exp?: number;
-  [key: string]: any; // 添加索引簽名以兼容 jose
+  [key: string]: unknown; // 添加索引簽名以兼容 jose
 }

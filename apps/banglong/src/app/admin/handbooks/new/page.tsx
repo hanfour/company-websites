@@ -23,7 +23,7 @@ interface FileToUpload {
 
 export default function NewHandbookPage() {
   const router = useRouter();
-  const { data: session, status } = useSession();
+  const { status } = useSession();
   const [projects, setProjects] = useState<Project[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
@@ -80,7 +80,7 @@ export default function NewHandbookPage() {
       }
 
       setFormData((prev) => ({ ...prev, coverImageUrl: data.url }));
-    } catch (err) {
+    } catch {
       alert('圖片上傳失敗');
     } finally {
       setIsUploading(false);
@@ -194,7 +194,7 @@ export default function NewHandbookPage() {
                   : f
               )
             );
-          } catch (err) {
+          } catch {
             // 標記錯誤
             setFiles((prev) =>
               prev.map((f) =>
@@ -378,7 +378,7 @@ export default function NewHandbookPage() {
             {/* 文件列表 */}
             {files.length > 0 && (
               <div className="mt-4 space-y-2">
-                {files.map((file, index) => (
+                {files.map((file) => (
                   <div
                     key={file.id}
                     className="flex items-center space-x-3 p-3 bg-gray-50 border border-gray-200 rounded-lg"

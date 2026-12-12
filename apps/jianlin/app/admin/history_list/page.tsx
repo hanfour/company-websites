@@ -12,7 +12,10 @@ export default function AdminHistoryList() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    loadCases();
+    getCasesData('history').then((data) => {
+      setCases(data);
+      setLoading(false);
+    });
   }, []);
 
   const loadCases = async () => {

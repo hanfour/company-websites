@@ -14,7 +14,7 @@ export default function ContactTestPage() {
   const [captchaId, setCaptchaId] = useState<string>('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
-  const [responseData, setResponseData] = useState<any>(null);
+  const [responseData, setResponseData] = useState<Record<string, unknown> | null>(null);
 
   // 載入驗證碼（暫時省略，因為還沒有 Vercel KV）
   const loadCaptcha = async () => {
@@ -28,8 +28,8 @@ export default function ContactTestPage() {
       } else {
         alert('驗證碼載入失敗：' + JSON.stringify(data));
       }
-    } catch (error: any) {
-      alert('驗證碼載入錯誤：' + error.message);
+    } catch (error) {
+      alert('驗證碼載入錯誤：' + (error instanceof Error ? error.message : String(error)));
     }
   };
 
@@ -59,10 +59,11 @@ export default function ContactTestPage() {
         setStatus('error');
         setErrorMessage(result.message || '發送失敗');
       }
-    } catch (error: any) {
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
       setStatus('error');
-      setErrorMessage('網路錯誤：' + error.message);
-      setResponseData({ error: error.message });
+      setErrorMessage('網路錯誤：' + message);
+      setResponseData({ error: message });
     }
   };
 

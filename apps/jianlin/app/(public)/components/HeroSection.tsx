@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Carousel from '@/components/ui/Carousel';
+import type { CarouselItem } from '@/types';
 
 // 清晰的配置，不是魔法数字
 const SCROLL_CONFIG = {
@@ -10,7 +11,7 @@ const SCROLL_CONFIG = {
 } as const;
 
 interface HeroSectionProps {
-  carousel: any[];
+  carousel: CarouselItem[];
 }
 
 export default function HeroSection({ carousel }: HeroSectionProps) {

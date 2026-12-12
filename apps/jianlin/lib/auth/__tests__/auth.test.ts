@@ -138,7 +138,7 @@ describe('Auth Utilities', () => {
       const { cookies } = await import('next/headers');
       vi.mocked(cookies).mockResolvedValue({
         get: vi.fn().mockReturnValue(undefined),
-      } as any);
+      } as unknown as Awaited<ReturnType<typeof cookies>>);
 
       const user = await getCurrentUser();
       expect(user).toBeNull();
@@ -153,7 +153,7 @@ describe('Auth Utilities', () => {
       const { cookies } = await import('next/headers');
       vi.mocked(cookies).mockResolvedValue({
         get: vi.fn().mockReturnValue({ value: token }),
-      } as any);
+      } as unknown as Awaited<ReturnType<typeof cookies>>);
 
       const user = await getCurrentUser();
       expect(user).toBeTruthy();
@@ -166,7 +166,7 @@ describe('Auth Utilities', () => {
       const { cookies } = await import('next/headers');
       vi.mocked(cookies).mockResolvedValue({
         get: vi.fn().mockReturnValue({ value: 'invalid-token' }),
-      } as any);
+      } as unknown as Awaited<ReturnType<typeof cookies>>);
 
       const user = await getCurrentUser();
       expect(user).toBeNull();
@@ -181,7 +181,7 @@ describe('Auth Utilities', () => {
       const { cookies } = await import('next/headers');
       vi.mocked(cookies).mockResolvedValue({
         get: vi.fn().mockReturnValue({ value: adminToken }),
-      } as any);
+      } as unknown as Awaited<ReturnType<typeof cookies>>);
 
       const isUserAdmin = await isAdmin();
       expect(isUserAdmin).toBe(true);
@@ -196,7 +196,7 @@ describe('Auth Utilities', () => {
       const { cookies } = await import('next/headers');
       vi.mocked(cookies).mockResolvedValue({
         get: vi.fn().mockReturnValue({ value: userToken }),
-      } as any);
+      } as unknown as Awaited<ReturnType<typeof cookies>>);
 
       const isUserAdmin = await isAdmin();
       expect(isUserAdmin).toBe(false);
@@ -207,7 +207,7 @@ describe('Auth Utilities', () => {
       const { cookies } = await import('next/headers');
       vi.mocked(cookies).mockResolvedValue({
         set: mockSet,
-      } as any);
+      } as unknown as Awaited<ReturnType<typeof cookies>>);
 
       const token = 'test-token';
       await setAuthCookie(token);
@@ -226,7 +226,7 @@ describe('Auth Utilities', () => {
       const { cookies } = await import('next/headers');
       vi.mocked(cookies).mockResolvedValue({
         delete: mockDelete,
-      } as any);
+      } as unknown as Awaited<ReturnType<typeof cookies>>);
 
       await clearAuthCookie();
 

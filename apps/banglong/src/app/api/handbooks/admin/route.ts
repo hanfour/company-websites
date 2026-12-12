@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
+import type { Prisma } from '@prisma/client';
+import type { Handbook } from '@repo/storage';
 import { getStorage } from '@/lib/storage';
 import { requireAdmin } from '@/lib/auth-helper';
 
 const storage = getStorage();
-import { getServerSession } from 'next-auth';
 import bcrypt from 'bcrypt';
 
 // 獲取所有手冊 (後台,含停用)
@@ -17,7 +18,7 @@ export async function GET(request: NextRequest) {
     const projectId = searchParams.get('projectId') || undefined;
     const search = searchParams.get('search') || undefined;
 
-    const where: any = {};
+    const where: Prisma.HandbookWhereInput = {};
 
     // 專案篩選
     if (projectId && projectId !== 'all') {
@@ -33,7 +34,7 @@ export async function GET(request: NextRequest) {
     }
 
     const handbooks = await storage.handbook.findMany({
-      where,
+      where: where as Partial<Handbook>,
       orderBy: { order: 'asc' }
     });
 

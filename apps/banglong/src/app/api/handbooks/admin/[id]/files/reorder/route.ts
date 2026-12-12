@@ -3,13 +3,9 @@ import { getStorage } from '@/lib/storage';
 import { requireAdmin } from '@/lib/auth-helper';
 
 const storage = getStorage();
-import { getServerSession } from 'next-auth';
 
 // 批次更新文件排序
-export async function POST(
-  request: NextRequest,
-  { params }: { params: { id: string } }
-) {
+export async function POST(request: NextRequest) {
   const authError = await requireAdmin();
   if (authError) return authError;
 

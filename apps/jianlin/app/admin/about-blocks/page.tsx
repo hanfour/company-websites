@@ -11,10 +11,10 @@ export default async function AboutBlocksPage() {
   }
 
   const company = await getCompanyData();
-  let aboutBlocks = (company?.about || []) as any[];
+  let aboutBlocks: AboutItem[] = company?.about || [];
 
   // 轉換舊格式到新格式
-  aboutBlocks = aboutBlocks.map((block: any, index: number) => ({
+  aboutBlocks = aboutBlocks.map((block, index) => ({
     id: block.id || `block_${block.type || index}`,
     order: block.order !== undefined ? block.order : index,
     show: block.show !== undefined ? block.show : true,

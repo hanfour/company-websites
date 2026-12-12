@@ -15,6 +15,10 @@ vi.mock('@/lib/services/email-service', () => ({
   }
 }));
 
+// The form asks a math question; the route rejects a submission unless the
+// answer matches the expected value.
+const mathAnswered = { mathAnswer: '7', mathExpected: '7' };
+
 describe('Contact Form API', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -44,7 +48,8 @@ describe('Contact Form API', () => {
           phone: '0912345678',
           category: '測試分類',
           subject: '測試主旨',
-          message: '測試訊息'
+          message: '測試訊息',
+          ...mathAnswered
         })
       });
 
@@ -61,8 +66,9 @@ describe('Contact Form API', () => {
       const request = new NextRequest('http://localhost:3000/api/contact', {
         method: 'POST',
         body: JSON.stringify({
-          name: 'Test User'
+          name: 'Test User',
           // missing email and message
+          ...mathAnswered
         })
       });
 
@@ -74,6 +80,44 @@ describe('Contact Form API', () => {
       expect(db.createContactMessage).not.toHaveBeenCalled();
     });
 
+    it('should reject a submission without the math answer', async () => {
+      const request = new NextRequest('http://localhost:3000/api/contact', {
+        method: 'POST',
+        body: JSON.stringify({
+          name: 'Test User',
+          email: 'test@example.com',
+          message: 'Test'
+        })
+      });
+
+      const response = await ContactSubmit(request);
+      const data = await response.json();
+
+      expect(response.status).toBe(400);
+      expect(data.error).toBe('MISSING_MATH');
+      expect(db.createContactMessage).not.toHaveBeenCalled();
+    });
+
+    it('should reject a wrong math answer', async () => {
+      const request = new NextRequest('http://localhost:3000/api/contact', {
+        method: 'POST',
+        body: JSON.stringify({
+          name: 'Test User',
+          email: 'test@example.com',
+          message: 'Test',
+          mathAnswer: '8',
+          mathExpected: '7'
+        })
+      });
+
+      const response = await ContactSubmit(request);
+      const data = await response.json();
+
+      expect(response.status).toBe(400);
+      expect(data.error).toBe('INVALID_MATH');
+      expect(db.createContactMessage).not.toHaveBeenCalled();
+    });
+
     it('should handle database errors', async () => {
       vi.mocked(db.createContactMessage).mockRejectedValue(new Error('DB error'));
 
@@ -82,7 +126,8 @@ describe('Contact Form API', () => {
         body: JSON.stringify({
           name: 'Test User',
           email: 'test@example.com',
-          message: 'Test'
+          message: 'Test',
+          ...mathAnswered
         })
       });
 

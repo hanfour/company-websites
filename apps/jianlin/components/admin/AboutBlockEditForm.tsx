@@ -9,7 +9,7 @@ import type { AboutItem, AboutLayoutTemplate, ImageItem } from '@/types';
 interface AboutBlockEditFormProps {
   blockId: string;
   initialBlock: Partial<AboutItem>;
-  allBlocks: any[];
+  allBlocks: AboutItem[];
 }
 
 const layoutTemplates: Array<{
@@ -90,8 +90,8 @@ export default function AboutBlockEditForm({ blockId, initialBlock, allBlocks }:
       };
 
       // 更新或新增
-      let newBlocks = [...allBlocks];
-      const index = newBlocks.findIndex((b: any) =>
+      const newBlocks: Partial<AboutItem>[] = [...allBlocks];
+      const index = newBlocks.findIndex((b) =>
         b.id === blockId || `block_${b.type}` === blockId
       );
 

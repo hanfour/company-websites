@@ -3,6 +3,7 @@
 import { useState, useEffect, FormEvent } from 'react';
 import { useParams } from 'next/navigation';
 import Image from 'next/image';
+import Link from 'next/link';
 import Breadcrumb from '@/components/front/Breadcrumb';
 import PasswordForm from '@/components/front/PasswordForm';
 import FileList from '@/components/front/FileList';
@@ -89,7 +90,7 @@ export default function HandbookDetailPage() {
       } else {
         setError('密碼錯誤,請重新輸入');
       }
-    } catch (err) {
+    } catch {
       setError('驗證失敗,請稍後再試');
     } finally {
       setIsVerifying(false);
@@ -123,9 +124,9 @@ export default function HandbookDetailPage() {
       <div className="flex items-center justify-center min-h-screen">
         <div className="text-center">
           <p className="text-red-500 mb-4">{error}</p>
-          <a href="/service/handbook" className="text-amber-800 hover:underline">
+          <Link href="/service/handbook" className="text-amber-800 hover:underline">
             返回手冊列表
-          </a>
+          </Link>
         </div>
       </div>
     );

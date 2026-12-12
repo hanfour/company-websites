@@ -1,5 +1,5 @@
 describe('About Page - Advanced E2E Tests', () => {
-  let testBlocks: any;
+  let testBlocks: Record<string, unknown>;
 
   before(() => {
     // Load test fixtures

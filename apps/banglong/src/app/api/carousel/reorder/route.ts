@@ -2,6 +2,8 @@ import { getServerSession } from 'next-auth/next';
 import { authOptions } from '@/lib/auth';
 import { getStorage } from '@/lib/storage';
 import { NextResponse } from 'next/server';
+import type { Prisma } from '@prisma/client';
+import type { Carousel } from '@repo/storage';
 
 const storage = getStorage();
 
@@ -38,14 +40,15 @@ export async function POST(request: Request) {
     }
 
     // 获取相邻项
+    const where: Prisma.CarouselWhereInput = {
+      order: direction === 'up'
+        ? { lt: currentItem.order }
+        : { gt: currentItem.order }
+    };
     const allItems = await storage.carousel.findMany({
-      where: {
-        order: (direction === 'up'
-          ? { lt: currentItem.order }
-          : { gt: currentItem.order }) as any
-      },
+      where: where as Partial<Carousel>,
       orderBy: {
-        field: 'order' as any,
+        field: 'order',
         direction: direction === 'up' ? 'desc' : 'asc'
       }
     });

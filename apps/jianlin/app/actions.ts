@@ -28,7 +28,7 @@ import {
   setAuthCookie,
   clearAuthCookie,
 } from '@/lib/auth/auth';
-import type { CaseItem, RentalItem } from '@/types';
+import type { CaseItem, Company, RentalItem } from '@/types';
 
 // ========== 認證相關 ==========
 
@@ -94,7 +94,7 @@ export async function getCompanyData() {
   return await getCompany();
 }
 
-export async function updateCompanyData(data: any) {
+export async function updateCompanyData(data: Partial<Company>) {
   const isAdminUser = await isAdmin();
   if (!isAdminUser) {
     return { error: 'UNAUTHORIZED' };
