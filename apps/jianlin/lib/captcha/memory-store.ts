@@ -33,41 +33,44 @@ interface CaptchaData {
 const captchaMap = new Map<string, CaptchaData>();
 
 // 用於識別不同的 Serverless 實例
-const instanceId = Math.random().toString(36).substring(7);
-console.log(`[Captcha] Memory Store initialized - Instance ID: ${instanceId}`);
+// 注意：Cloudflare Workers 不允許在模組載入時產生亂數或啟動定時器，
+// 所以實例代號改成第一次使用時才產生，過期清理改成每次寫入時順便做。
+let instanceId = '';
 
-// 清理過期驗證碼（每 5 分鐘執行一次）
-let cleanupInterval: NodeJS.Timeout | null = null;
+function ensureInstanceId() {
+  if (!instanceId) {
+    instanceId = Math.random().toString(36).substring(7);
+    console.log(`[Captcha] Memory Store initialized - Instance ID: ${instanceId}`);
+  }
+}
 
-function startCleanup() {
-  if (cleanupInterval) return; // 避免重複啟動
+// 清理過期驗證碼（最多每 5 分鐘做一次，在寫入新驗證碼時觸發）
+let lastCleanupAt = 0;
 
-  cleanupInterval = setInterval(() => {
-    const now = Date.now();
-    let cleaned = 0;
+function cleanupExpired() {
+  const now = Date.now();
+  if (now - lastCleanupAt < 300000) return; // 5 分鐘
+  lastCleanupAt = now;
 
-    for (const [id, data] of captchaMap.entries()) {
-      if (data.expiresAt < now) {
-        captchaMap.delete(id);
-        cleaned++;
-      }
+  let cleaned = 0;
+  for (const [id, data] of captchaMap.entries()) {
+    if (data.expiresAt < now) {
+      captchaMap.delete(id);
+      cleaned++;
     }
+  }
 
-    if (cleaned > 0) {
-      console.log(`[Captcha] Cleaned ${cleaned} expired captchas. Remaining: ${captchaMap.size}`);
-    }
-  }, 300000); // 5 分鐘
-
-  // 確保 Node.js 不會因為這個定時器而保持運行
-  cleanupInterval.unref();
+  if (cleaned > 0) {
+    console.log(`[Captcha] Cleaned ${cleaned} expired captchas. Remaining: ${captchaMap.size}`);
+  }
 }
 
 export function createMemoryCaptchaStore(): CaptchaStore {
-  // 啟動清理定時器
-  startCleanup();
-
   return {
     async set(id: string, code: string, expiresIn: number = 600) {
+      ensureInstanceId();
+      cleanupExpired();
+
       captchaMap.set(id, {
         code,
         expiresAt: Date.now() + expiresIn * 1000,
@@ -78,6 +81,7 @@ export function createMemoryCaptchaStore(): CaptchaStore {
     },
 
     async getAndDelete(id: string) {
+      ensureInstanceId();
       const data = captchaMap.get(id);
 
       if (!data) {

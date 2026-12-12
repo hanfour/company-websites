@@ -6,15 +6,33 @@ import { createS3Client, getBucketName, getProjectPrefix } from '@repo/upload-se
  * 用于存储 JSON 数据文件（公司资料、案例、租售物件、联系表单等）
  */
 
-const s3Client = createS3Client();
-const bucket = getBucketName();
-const prefix = getProjectPrefix(); // e.g., "jianlin/"
+// 延遲建立 S3 客戶端：模組載入時不讀環境變數，
+// 避免缺少 AWS 設定時整個應用在載入階段就失敗（Cloudflare Workers 會在啟動時載入所有路由）
+type S3Context = {
+  s3Client: ReturnType<typeof createS3Client>;
+  bucket: string;
+  prefix: string; // e.g., "jianlin/"
+};
+
+let s3Context: S3Context | null = null;
+
+function getS3Context(): S3Context {
+  if (!s3Context) {
+    s3Context = {
+      s3Client: createS3Client(),
+      bucket: getBucketName(),
+      prefix: getProjectPrefix(),
+    };
+  }
+  return s3Context;
+}
 
 /**
  * 从 S3 读取 JSON 文件
  */
 export async function readJSON<T>(key: string): Promise<T | null> {
   try {
+    const { s3Client, bucket, prefix } = getS3Context();
     const fullKey = `${prefix}data/${key}`;
     const command = new GetObjectCommand({
       Bucket: bucket,
@@ -44,6 +62,7 @@ export async function readJSON<T>(key: string): Promise<T | null> {
  */
 export async function writeJSON<T>(key: string, data: T): Promise<boolean> {
   try {
+    const { s3Client, bucket, prefix } = getS3Context();
     const fullKey = `${prefix}data/${key}`;
     const command = new PutObjectCommand({
       Bucket: bucket,
@@ -65,6 +84,7 @@ export async function writeJSON<T>(key: string, data: T): Promise<boolean> {
  */
 export async function deleteJSON(key: string): Promise<boolean> {
   try {
+    const { s3Client, bucket, prefix } = getS3Context();
     const fullKey = `${prefix}data/${key}`;
     const command = new DeleteObjectCommand({
       Bucket: bucket,
@@ -84,6 +104,7 @@ export async function deleteJSON(key: string): Promise<boolean> {
  */
 export async function listJSON(keyPrefix: string = ''): Promise<string[]> {
   try {
+    const { s3Client, bucket, prefix } = getS3Context();
     const fullPrefix = `${prefix}data/${keyPrefix}`;
     const command = new ListObjectsV2Command({
       Bucket: bucket,
