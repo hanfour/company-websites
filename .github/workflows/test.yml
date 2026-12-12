@@ -10,6 +10,31 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
+    services:
+      # Throwaway database for banglong's build and API tests.
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_DB: banglong_ci
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d banglong_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      # Placeholder settings so both apps can build and start in CI.
+      # None of these are real credentials.
+      POSTGRES_PRISMA_URL: postgresql://ci@localhost:5432/banglong_ci
+      POSTGRES_URL_NON_POOLING: postgresql://ci@localhost:5432/banglong_ci
+      NEXTAUTH_SECRET: ci-only-placeholder
+      NEXTAUTH_URL: http://localhost:3000
+      AWS_S3_BUCKET: ci-placeholder-bucket
+
     strategy:
       matrix:
         node-version: [20.x]
@@ -29,10 +54,15 @@ jobs:
       - name: Run linter
         run: npm run lint
 
+      - name: Prepare the test database
+        run: npx prisma migrate deploy
+        working-directory: apps/banglong
+
+      # Builds both apps first (turbo's `test` depends on `build`); banglong's
+      # API tests then start the built app themselves. Each test script sets
+      # NODE_ENV=test on its own, so the builds run with the default NODE_ENV.
       - name: Run tests
         run: npm run test
-        env:
-          NODE_ENV: test
 
       - name: Generate coverage report
         run: npm run test:coverage
@@ -42,6 +72,6 @@ jobs:
         uses: codecov/codecov-action@v4
         if: always()
         with:
-          files: ./coverage/coverage-final.json
+          files: ./apps/banglong/coverage/coverage-final.json,./apps/jianlin/coverage/coverage-final.json
           flags: unittests
           name: codecov-umbrella

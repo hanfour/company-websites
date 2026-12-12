@@ -12,6 +12,7 @@
     "dev": "turbo run dev",
     "build": "turbo run build",
     "test": "turbo run test",
+    "test:coverage": "turbo run test:coverage --filter=./apps/*",
     "lint": "turbo run lint",
     "clean": "turbo run clean && rm -rf node_modules"
   },
