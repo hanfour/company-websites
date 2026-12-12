@@ -1,8 +1,12 @@
 /// <reference types="cypress" />
 
+import type { Interception } from 'cypress/types/net-stubbing';
+import type { AboutItem } from '../../types';
+
 // Custom commands for the Jianlin project
 
 declare global {
+  // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace Cypress {
     interface Chainable {
       /**
@@ -21,7 +25,7 @@ declare global {
        * Create a new about block via API
        * @example cy.createAboutBlock({ title: 'Test', layoutTemplate: 'text-only' })
        */
-      createAboutBlock(block: any): Chainable<any>;
+      createAboutBlock(block: Partial<AboutItem>): Chainable<Response<unknown>>;
 
       /**
        * Delete all about blocks (cleanup)
@@ -33,7 +37,7 @@ declare global {
        * Wait for API request to complete
        * @example cy.waitForAPI('@createBlock')
        */
-      waitForAPI(alias: string, timeout?: number): Chainable<any>;
+      waitForAPI(alias: string, timeout?: number): Chainable<Interception>;
 
       /**
        * Fill rich text editor

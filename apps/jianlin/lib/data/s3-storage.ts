@@ -29,9 +29,9 @@ export async function readJSON<T>(key: string): Promise<T | null> {
     }
 
     return JSON.parse(content) as T;
-  } catch (error: any) {
+  } catch (error) {
     // 如果文件不存在，返回 null（首次使用时）
-    if (error.name === 'NoSuchKey') {
+    if ((error as { name?: string } | null)?.name === 'NoSuchKey') {
       return null;
     }
     console.error(`Error reading S3 JSON ${key}:`, error);

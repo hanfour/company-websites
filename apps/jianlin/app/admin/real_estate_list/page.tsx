@@ -12,7 +12,10 @@ export default function AdminRealEstateList() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    loadRentals();
+    getRentalsData().then((data) => {
+      setRentals(data);
+      setLoading(false);
+    });
   }, []);
 
   const loadRentals = async () => {

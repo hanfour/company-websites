@@ -2,6 +2,9 @@
 
 import * as Sentry from "@sentry/nextjs";
 
+// 僅型別宣告（不產生任何執行碼）：此函數刻意不存在，呼叫時會在執行期拋出 ReferenceError
+declare function myUndefinedFunction(): void;
+
 export default function Page() {
   return (
     <div>
@@ -19,7 +22,6 @@ export default function Page() {
             className="px-6 py-3 text-base bg-purple-700 hover:bg-purple-800 text-white rounded cursor-pointer transition-colors"
             onClick={() => {
               // Sentry 推薦的測試方法：調用未定義的函數
-              // @ts-ignore
               myUndefinedFunction();
             }}
           >

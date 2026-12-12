@@ -11,10 +11,10 @@ export default async function HomeBlocksPage() {
   }
 
   const company = await getCompanyData();
-  let homeBlocks = (company?.home || []) as any[];
+  let homeBlocks: HomeContentItem[] = company?.home || [];
 
   // 轉換舊格式到新格式
-  homeBlocks = homeBlocks.map((block: any, index: number) => ({
+  homeBlocks = homeBlocks.map((block, index) => ({
     id: block.id || `block_${block.type || index}`,
     blockType: block.blockType || 'content',
     order: block.order !== undefined ? block.order : index,

@@ -57,11 +57,15 @@ export function createAWSEmailService(): AWSEmailService {
             error: `HTTP ${response.status}: ${response.statusText}`
           };
         }
-      } catch (error: any) {
-        console.error('AWS SES send failed:', error.response?.data || error.message);
+      } catch (error) {
+        const responseData = axios.isAxiosError<{ message?: string }>(error)
+          ? error.response?.data
+          : undefined;
+        const errorMessage = error instanceof Error ? error.message : String(error);
+        console.error('AWS SES send failed:', responseData || errorMessage);
         return {
           success: false,
-          error: error.response?.data?.message || error.message
+          error: responseData?.message || errorMessage
         };
       }
     }

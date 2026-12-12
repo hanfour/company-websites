@@ -127,9 +127,9 @@ export default function DocumentUploader({
 
       // 通知父組件
       onUploadSuccess({ publicUrl, key });
-    } catch (error: any) {
+    } catch (error) {
       console.error('Upload error:', error);
-      if (error.name === 'AbortError') {
+      if ((error as { name?: string } | null)?.name === 'AbortError') {
         setUploadStatus('上傳已取消');
       } else {
         const errorMsg = error instanceof Error ? error.message : '上傳失敗';

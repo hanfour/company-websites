@@ -12,7 +12,10 @@ export default function AdminHotList() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    loadCases();
+    getCasesData('hot').then((data) => {
+      setCases(data);
+      setLoading(false);
+    });
   }, []);
 
   const loadCases = async () => {

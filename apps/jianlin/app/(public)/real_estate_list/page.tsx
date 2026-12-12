@@ -1,13 +1,12 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { getImageUrl } from '@/lib/utils/image';
 import type { RentalItem } from '@/types';
 
 export default function RealEstateList() {
   const [rentals, setRentals] = useState<RentalItem[]>([]);
-  const [filteredRentals, setFilteredRentals] = useState<RentalItem[]>([]);
   const [selectedType, setSelectedType] = useState<'all' | 0 | 1>('all');
   const [loading, setLoading] = useState(true);
 
@@ -21,7 +20,6 @@ export default function RealEstateList() {
         // 只顯示 show: true 的項目
         const visibleRentals = (data.rentals || []).filter((r: RentalItem) => r.show !== false);
         setRentals(visibleRentals);
-        setFilteredRentals(visibleRentals);
         setLoading(false);
       })
       .catch((error) => {
@@ -30,13 +28,12 @@ export default function RealEstateList() {
       });
   }, []);
 
-  useEffect(() => {
+  const filteredRentals = useMemo(() => {
     // 根據類型篩選 (status: 0=出租, 1=出售)
     if (selectedType === 'all') {
-      setFilteredRentals(rentals);
-    } else {
-      setFilteredRentals(rentals.filter((rental) => rental.status === selectedType));
+      return rentals;
     }
+    return rentals.filter((rental) => rental.status === selectedType);
   }, [selectedType, rentals]);
 
   const getTypeLabel = (status: number) => {
